@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.oj.mapper.JudgeLogMapper">
+
+    <resultMap id="BaseMap" type="com.oj.entity.JudgeLog">
+        <id column="id" property="id"/>
+        <result column="submission_id" property="submissionId"/>
+        <result column="compile_info" property="compileInfo"/>
+        <result column="run_info" property="runInfo"/>
+        <result column="error_detail" property="errorDetail"/>
+        <result column="judge_time" property="judgeTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.oj.entity.JudgeLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO judge_log (submission_id, compile_info, run_info, error_detail, judge_time)
+        VALUES (#{submissionId}, #{compileInfo}, #{runInfo}, #{errorDetail}, #{judgeTime})
+    </insert>
+
+    <select id="selectBySubmissionId" resultMap="BaseMap">
+        SELECT * FROM judge_log WHERE submission_id = #{submissionId} ORDER BY id DESC LIMIT 1
+    </select>
+</mapper>

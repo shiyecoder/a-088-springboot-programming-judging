@@ -1,0 +1,79 @@
+/* 全局主题样式 —— 专业商业蓝色系（要求：不要紫色橙色，更专业商业化） */
+
+:root {
+  /* 主色：商务蓝 */
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #5b8def;
+  --el-color-primary-light-5: #84a9f2;
+  --el-color-primary-light-7: #adc6f7;
+  --el-color-primary-light-8: #c1d4f9;
+  --el-color-primary-light-9: #d6e2fb;
+  --el-color-primary-dark-2: #1e4fc4;
+  --oj-bg: #f0f2f5;
+  --oj-header: #1e293b;
+  --oj-sidebar: #1e293b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background-color: var(--oj-bg);
+  color: #1f2937;
+}
+
+/* 页面通用容器 */
+.page-container {
+  padding: 16px;
+}
+
+/* 卡片 */
+.box-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* 搜索栏 */
+.search-bar {
+  background: #fff;
+  padding: 16px 16px 0;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* 搜索条件下拉框宽度（要求13：够用但不太宽） */
+.search-bar .el-select {
+  width: 170px;
+}
+.search-bar .el-input {
+  width: 200px;
+}
+
+/* 表格区 */
+.table-card {
+  background: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* 分页（要求3） */
+.pagination-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.toolbar {
+  margin-bottom: 14px;
+}

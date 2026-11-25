@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.oj.mapper.ProblemMapper">
+
+    <resultMap id="BaseMap" type="com.oj.entity.Problem">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="difficulty" property="difficulty"/>
+        <result column="tags" property="tags"/>
+        <result column="languages" property="languages"/>
+        <result column="time_limit" property="timeLimit"/>
+        <result column="memory_limit" property="memoryLimit"/>
+        <result column="sample_input" property="sampleInput"/>
+        <result column="sample_output" property="sampleOutput"/>
+        <result column="status" property="status"/>
+        <result column="creator_id" property="creatorId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="creator_name" property="creatorName"/>
+    </resultMap>
+
+    <select id="selectList" resultMap="BaseMap">
+        SELECT p.*, u.real_name AS creator_name
+        FROM problem p
+        LEFT JOIN sys_user u ON p.creator_id = u.id
+        <where>
+            <if test="title != null and title != ''">
+                AND p.title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="difficulty != null and difficulty != ''">
+                AND p.difficulty = #{difficulty}
+            </if>
+            <if test="tags != null and tags != ''">
+                AND p.tags LIKE CONCAT('%', #{tags}, '%')
+            </if>
+            <if test="status != null">
+                AND p.status = #{status}
+            </if>
+        </where>
+        ORDER BY p.create_time DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseMap">
+        SELECT p.*, u.real_name AS creator_name
+        FROM problem p
+        LEFT JOIN sys_user u ON p.creator_id = u.id
+        WHERE p.id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.oj.entity.Problem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO problem (title, description, difficulty, tags, languages, time_limit, memory_limit, sample_input, sample_output, status, creator_id, create_time, update_time)
+        VALUES (#{title}, #{description}, #{difficulty}, #{tags}, #{languages}, #{timeLimit}, #{memoryLimit}, #{sampleInput}, #{sampleOutput}, #{status}, #{creatorId}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="update" parameterType="com.oj.entity.Problem">
+        UPDATE problem
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="difficulty != null">difficulty = #{difficulty},</if>
+            <if test="tags != null">tags = #{tags},</if>
+            <if test="languages != null">languages = #{languages},</if>
+            <if test="timeLimit != null">time_limit = #{timeLimit},</if>
+            <if test="memoryLimit != null">memory_limit = #{memoryLimit},</if>
+            <if test="sampleInput != null">sample_input = #{sampleInput},</if>
+            <if test="sampleOutput != null">sample_output = #{sampleOutput},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM problem WHERE id = #{id}
+    </delete>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM problem
+    </select>
+
+    <select id="countByDifficulty" resultType="java.util.Map">
+        SELECT difficulty AS name, COUNT(*) AS value FROM problem GROUP BY difficulty
+    </select>
+</mapper>

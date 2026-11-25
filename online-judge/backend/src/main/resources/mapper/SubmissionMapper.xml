@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.oj.mapper.SubmissionMapper">
+
+    <resultMap id="BaseMap" type="com.oj.entity.Submission">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="problem_id" property="problemId"/>
+        <result column="language" property="language"/>
+        <result column="code" property="code"/>
+        <result column="status" property="status"/>
+        <result column="score" property="score"/>
+        <result column="time_used" property="timeUsed"/>
+        <result column="memory_used" property="memoryUsed"/>
+        <result column="create_time" property="createTime"/>
+        <result column="user_name" property="userName"/>
+        <result column="problem_title" property="problemTitle"/>
+    </resultMap>
+
+    <select id="selectList" resultMap="BaseMap">
+        SELECT s.*, u.real_name AS user_name, p.title AS problem_title
+        FROM submission s
+        LEFT JOIN sys_user u ON s.user_id = u.id
+        LEFT JOIN problem p ON s.problem_id = p.id
+        <where>
+            <if test="userId != null">AND s.user_id = #{userId}</if>
+            <if test="problemId != null">AND s.problem_id = #{problemId}</if>
+            <if test="status != null and status != ''">AND s.status = #{status}</if>
+            <if test="language != null and language != ''">AND s.language = #{language}</if>
+        </where>
+        ORDER BY s.create_time DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseMap">
+        SELECT s.*, u.real_name AS user_name, p.title AS problem_title
+        FROM submission s
+        LEFT JOIN sys_user u ON s.user_id = u.id
+        LEFT JOIN problem p ON s.problem_id = p.id
+        WHERE s.id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.oj.entity.Submission" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO submission (user_id, problem_id, language, code, status, score, time_used, memory_used, create_time)
+        VALUES (#{userId}, #{problemId}, #{language}, #{code}, #{status}, #{score}, #{timeUsed}, #{memoryUsed}, #{createTime})
+    </insert>
+
+    <update id="update" parameterType="com.oj.entity.Submission">
+        UPDATE submission
+        <set>
+            <if test="status != null">status = #{status},</if>
+            <if test="score != null">score = #{score},</if>
+            <if test="timeUsed != null">time_used = #{timeUsed},</if>
+            <if test="memoryUsed != null">memory_used = #{memoryUsed},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM submission
+    </select>
+
+    <select id="countAc" resultType="long">
+        SELECT COUNT(*) FROM submission WHERE status = 'AC'
+    </select>
+
+    <select id="countByStatus" resultType="java.util.Map">
+        SELECT status AS name, COUNT(*) AS value FROM submission GROUP BY status
+    </select>
+
+    <select id="countByLanguage" resultType="java.util.Map">
+        SELECT language AS name, COUNT(*) AS value FROM submission GROUP BY language
+    </select>
+
+    <select id="countByDay" resultType="java.util.Map">
+        SELECT DATE_FORMAT(create_time, '%Y-%m-%d') AS name, COUNT(*) AS value
+        FROM submission
+        WHERE create_time >= DATE_SUB(CURDATE(), INTERVAL #{days} DAY)
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m-%d')
+        ORDER BY name ASC
+    </select>
+
+    <select id="rankActiveUsers" resultType="java.util.Map">
+        SELECT u.real_name AS name, COUNT(*) AS value
+        FROM submission s
+        LEFT JOIN sys_user u ON s.user_id = u.id
+        GROUP BY s.user_id, u.real_name
+        ORDER BY value DESC
+        LIMIT #{limit}
+    </select>
+</mapper>

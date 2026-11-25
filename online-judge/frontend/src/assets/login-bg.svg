@@ -1,0 +1,77 @@
+<svg width="900" height="1200" viewBox="0 0 900 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgMain" x1="0" y1="0" x2="900" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e3a8a"/>
+      <stop offset="0.5" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="codeFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#bfdbfe" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#bfdbfe" stop-opacity="0.15"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="1200" fill="url(#bgMain)"/>
+  <rect width="900" height="1200" fill="url(#grid)"/>
+
+  <!-- 光晕 -->
+  <circle cx="760" cy="180" r="300" fill="url(#glow)"/>
+  <circle cx="120" cy="980" r="280" fill="url(#glow)"/>
+
+  <!-- 抽象多边形装饰 -->
+  <polygon points="700,760 860,840 820,1010 660,980" fill="#ffffff" fill-opacity="0.05"/>
+  <polygon points="60,120 220,80 260,240 110,300" fill="#ffffff" fill-opacity="0.05"/>
+
+  <!-- 代码窗口卡片 -->
+  <g transform="translate(150 430)">
+    <rect x="0" y="0" width="600" height="340" rx="18" fill="#0f1e44" fill-opacity="0.55" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="32" cy="32" r="7" fill="#f87171"/>
+    <circle cx="58" cy="32" r="7" fill="#fbbf24"/>
+    <circle cx="84" cy="32" r="7" fill="#34d399"/>
+    <rect x="40" y="78" width="120" height="12" rx="6" fill="#93c5fd"/>
+    <rect x="180" y="78" width="220" height="12" rx="6" fill="url(#codeFade)"/>
+    <rect x="70" y="116" width="90" height="12" rx="6" fill="#c4b5fd" fill-opacity="0.85"/>
+    <rect x="180" y="116" width="300" height="12" rx="6" fill="url(#codeFade)"/>
+    <rect x="70" y="154" width="160" height="12" rx="6" fill="#86efac" fill-opacity="0.85"/>
+    <rect x="250" y="154" width="180" height="12" rx="6" fill="url(#codeFade)"/>
+    <rect x="40" y="192" width="110" height="12" rx="6" fill="#93c5fd"/>
+    <rect x="170" y="192" width="260" height="12" rx="6" fill="url(#codeFade)"/>
+    <rect x="70" y="230" width="140" height="12" rx="6" fill="#fcd34d" fill-opacity="0.85"/>
+    <rect x="230" y="230" width="150" height="12" rx="6" fill="url(#codeFade)"/>
+    <rect x="40" y="268" width="90" height="12" rx="6" fill="#93c5fd"/>
+    <rect x="150" y="268" width="200" height="12" rx="6" fill="url(#codeFade)"/>
+    <!-- 判题对勾徽标 -->
+    <circle cx="520" cy="270" r="40" fill="#22c55e" fill-opacity="0.9"/>
+    <path d="M502 270 L515 284 L540 256" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- 连接节点装饰 -->
+  <g stroke="#93c5fd" stroke-opacity="0.4" stroke-width="1.5">
+    <line x1="120" y1="360" x2="220" y2="300"/>
+    <line x1="220" y1="300" x2="320" y2="350"/>
+    <line x1="680" y1="850" x2="780" y2="800"/>
+    <line x1="600" y1="880" x2="680" y2="850"/>
+  </g>
+  <g fill="#bfdbfe">
+    <circle cx="120" cy="360" r="5"/>
+    <circle cx="220" cy="300" r="6"/>
+    <circle cx="320" cy="350" r="5"/>
+    <circle cx="680" cy="850" r="6"/>
+    <circle cx="780" cy="800" r="5"/>
+    <circle cx="600" cy="880" r="5"/>
+  </g>
+
+  <!-- 二进制点缀 -->
+  <g fill="#dbeafe" fill-opacity="0.25" font-family="monospace" font-size="22" font-weight="bold">
+    <text x="640" y="320">1010</text>
+    <text x="110" y="760">0110</text>
+    <text x="500" y="1050">1001</text>
+  </g>
+</svg>

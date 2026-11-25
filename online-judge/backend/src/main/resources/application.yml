@@ -1,0 +1,44 @@
+server:
+  # 后端端口 8080（要求11）
+  port: 8080
+
+spring:
+  application:
+    name: online-judge
+  # 数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/online_judge?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: "123456"
+  # 文件上传大小限制
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  # 统一日期时间格式（要求9：全局时间格式化）
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+# MyBatis 配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.oj.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+# PageHelper 分页配置
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+
+# 自定义业务配置
+oj:
+  # 文件上传保存目录（要求5：D盘与项目同名目录）
+  upload-dir: ${user.dir}/OnlineJudgeSystem
+  # JWT 密钥与过期时间（毫秒）
+  jwt:
+    secret: oj-online-judge-system-secret-key-2026-spring-boot-vue3
+    expiration: 86400000
